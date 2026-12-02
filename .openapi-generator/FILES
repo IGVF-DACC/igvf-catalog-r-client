@@ -24,6 +24,7 @@ R/coding_variants.R
 R/coding_variants_from_genes.R
 R/coding_variants_from_phenotypes.R
 R/coding_variants_summary.R
+R/collection_endpoints.R
 R/complex.R
 R/complex_complex_assembly.R
 R/complexes_from_proteins.R
@@ -193,6 +194,7 @@ docs/CodingVariants.md
 docs/CodingVariantsFromGenes.md
 docs/CodingVariantsFromPhenotypes.md
 docs/CodingVariantsSummary.md
+docs/CollectionEndpoints.md
 docs/Complex.md
 docs/ComplexComplexAssembly.md
 docs/ComplexesFromProteins.md

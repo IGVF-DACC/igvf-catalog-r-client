@@ -8,7 +8,7 @@ Our database uses 0-based, half-open coordinates for genomic coordinates in the 
 
 Data is licensed under the <a href=https://creativecommons.org/licenses/by/4.0/ target=\"_blank\">Creative Commons license</a> and the software is licensed under the <a href=https://spdx.org/licenses/MIT.html target=\"_blank\">MIT license</a>.
 
-- API version: 1.3.1.dev20261202204214
+- API version: 1.3.1.dev20261202222459
 - Package version: 1.3.0.9000
 - Generator version: 7.14.0
 
@@ -150,6 +150,7 @@ Class | Method | HTTP request | Description
 *IgvfCatalogApi* | [**VariantsFromDrugs**](docs/IgvfCatalogApi.md#VariantsFromDrugs) | **GET** /drugs/variants | 
 *IgvfCatalogApi* | [**FilesFilesets**](docs/IgvfCatalogApi.md#FilesFilesets) | **GET** /files-filesets | 
 *IgvfCatalogApi* | [**LlmQuery**](docs/IgvfCatalogApi.md#LlmQuery) | **POST** /llm-query | 
+*IgvfCatalogApi* | [**CollectionEndpoints**](docs/IgvfCatalogApi.md#CollectionEndpoints) | **GET** /collection-endpoints | 
 *IgvfCatalogApi* | [**GenePrograms**](docs/IgvfCatalogApi.md#GenePrograms) | **GET** /gene-programs | 
 *IgvfCatalogApi* | [**GeneProgramsGenePrograms**](docs/IgvfCatalogApi.md#GeneProgramsGenePrograms) | **GET** /gene-programs/gene-programs | 
 *IgvfCatalogApi* | [**GenesFromGenePrograms**](docs/IgvfCatalogApi.md#GenesFromGenePrograms) | **GET** /gene-programs/genes | 
@@ -181,6 +182,7 @@ Class | Method | HTTP request | Description
  - [CodingVariantsFromGenes](docs/CodingVariantsFromGenes.md)
  - [CodingVariantsFromPhenotypes](docs/CodingVariantsFromPhenotypes.md)
  - [CodingVariantsSummary](docs/CodingVariantsSummary.md)
+ - [CollectionEndpoints](docs/CollectionEndpoints.md)
  - [Complex](docs/Complex.md)
  - [ComplexComplexAssembly](docs/ComplexComplexAssembly.md)
  - [ComplexesFromProteins](docs/ComplexesFromProteins.md)

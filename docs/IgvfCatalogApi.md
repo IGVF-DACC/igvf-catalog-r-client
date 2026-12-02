@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**CodingVariantsFromPhenotypes**](IgvfCatalogApi.md#CodingVariantsFromPhenotypes) | **GET** /phenotypes/coding-variants | 
 [**CodingVariantsFromVariants**](IgvfCatalogApi.md#CodingVariantsFromVariants) | **GET** /variants/coding-variants | 
 [**CodingVariantsSummary**](IgvfCatalogApi.md#CodingVariantsSummary) | **GET** /coding-variants/phenotypes/score-summary | 
+[**CollectionEndpoints**](IgvfCatalogApi.md#CollectionEndpoints) | **GET** /collection-endpoints | 
 [**Complexes**](IgvfCatalogApi.md#Complexes) | **GET** /complexes | 
 [**ComplexesFromProteins**](IgvfCatalogApi.md#ComplexesFromProteins) | **GET** /proteins/complexes | 
 [**DeprecatedCodingVariantsSummary**](IgvfCatalogApi.md#DeprecatedCodingVariantsSummary) | **GET** /variants/phenotypes/score-summary | 
@@ -702,6 +703,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**array[CodingVariantsSummary]**](CodingVariantsSummary.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+| **400** | Invalid input data |  -  |
+| **401** | Authorization not provided |  -  |
+| **403** | Insufficient access |  -  |
+| **404** | Not found |  -  |
+| **500** | Internal server error |  -  |
+
+# **CollectionEndpoints**
+> array[CollectionEndpoints] CollectionEndpoints(collection = var.collection, type = var.type)
+
+
+
+Look up which API endpoint(s) serve a given ArangoDB node/edge collection name (for example the names listed in a files_fileset's <code>collections</code> property, such as <code>genomic_elements_genes</code>). Useful for scripts/notebooks that need to turn a raw collection name into a matching API call instead of connecting to the database directly.<br><br>With no parameters, returns the entire mapping (every known node and edge collection). Filter by <code>collection</code> (exact collection name) and/or <code>type</code> (<code>node</code> or <code>edge</code>). A collection with an empty <code>endpoints</code> array currently has no dedicated API endpoint.
+
+### Example
+```R
+library(igvfcatalogclient)
+
+# prepare function argument(s)
+var_collection <- "collection_example" # character |  (Optional)
+var_type <- "type_example" # character |  (Optional)
+
+api_instance <- IgvfCatalogApi$new()
+# to save the result into a file, simply add the optional `data_file` parameter, e.g.
+# result <- api_instance$CollectionEndpoints(collection = var_collection, type = var_typedata_file = "result.txt")
+result <- api_instance$CollectionEndpoints(collection = var_collection, type = var_type)
+dput(result)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collection** | **character**|  | [optional] 
+ **type** | Enum [node, edge] |  | [optional] 
+
+### Return type
+
+[**array[CollectionEndpoints]**](CollectionEndpoints.md)
 
 ### Authorization
 
