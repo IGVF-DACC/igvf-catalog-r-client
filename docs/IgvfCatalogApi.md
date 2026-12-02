@@ -3740,7 +3740,7 @@ Name | Type | Description  | Notes
  **term_id** | **character**|  | [optional] 
  **name** | **character**|  | [optional] 
  **synonyms** | **character**|  | [optional] 
- **source** | Enum [BAO, CHEBI, CL, CLO, Cellosaurus, DOID, EFO, ENCODE, GO, HPO, IGVF, MONDO, NCIT, OBA, OBI, ORPHANET, Oncotree, PCL, UBERON, VARIO] |  | [optional] 
+ **source** | Enum [BAO, CHEBI, CL, CLO, Cellosaurus, DOID, EFO, ENCODE, GO, HPO, IGVF, MONDO, NCIT, OBA, OBI, ORPHANET, Oncotree, PCL, UBERON, VARIO, XCO] |  | [optional] 
  **subontology** | Enum [biological_process, cellular_component, molecular_function] |  | [optional] 
  **files_fileset** | **character**|  | [optional] 
  **page** | **integer**|  | [optional] [default to 0]
