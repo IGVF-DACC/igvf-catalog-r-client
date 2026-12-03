@@ -1,4 +1,4 @@
-# igvfcatalogclient::ProteinsProteinsProtein1
+# igvfcatalogclient::ProteinsProteins19Protein1
 
 
 ## Properties

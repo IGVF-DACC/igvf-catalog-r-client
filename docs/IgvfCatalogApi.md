@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**CodingVariantsCountFromGene**](IgvfCatalogApi.md#CodingVariantsCountFromGene) | **GET** /coding-variants/phenotypes-count | 
 [**CodingVariantsFromGenes**](IgvfCatalogApi.md#CodingVariantsFromGenes) | **GET** /genes/coding-variants/scores | 
 [**CodingVariantsFromPhenotypes**](IgvfCatalogApi.md#CodingVariantsFromPhenotypes) | **GET** /phenotypes/coding-variants | 
+[**CodingVariantsFromProteinsProteins**](IgvfCatalogApi.md#CodingVariantsFromProteinsProteins) | **GET** /ppi/coding-variants | 
 [**CodingVariantsFromVariants**](IgvfCatalogApi.md#CodingVariantsFromVariants) | **GET** /variants/coding-variants | 
 [**CodingVariantsSummary**](IgvfCatalogApi.md#CodingVariantsSummary) | **GET** /coding-variants/phenotypes/score-summary | 
 [**CollectionEndpoints**](IgvfCatalogApi.md#CollectionEndpoints) | **GET** /collection-endpoints | 
@@ -76,6 +77,7 @@ Method | HTTP request | Description
 [**ProteinsFromTranscripts**](IgvfCatalogApi.md#ProteinsFromTranscripts) | **GET** /transcripts/proteins | 
 [**ProteinsFromVariants**](IgvfCatalogApi.md#ProteinsFromVariants) | **GET** /variants/proteins | 
 [**ProteinsProteins**](IgvfCatalogApi.md#ProteinsProteins) | **GET** /proteins/proteins | 
+[**ProteinsProteinsFromCodingVariants**](IgvfCatalogApi.md#ProteinsProteinsFromCodingVariants) | **GET** /coding-variants/ppi | 
 [**QtlSummaryEndpoint**](IgvfCatalogApi.md#QtlSummaryEndpoint) | **GET** /variants/genes/summary | 
 [**Qtls**](IgvfCatalogApi.md#Qtls) | **GET** /qtls | 
 [**Studies**](IgvfCatalogApi.md#Studies) | **GET** /studies | 
@@ -362,7 +364,7 @@ No authorization required
 | **500** | Internal server error |  -  |
 
 # **CodingVariants**
-> array[CodingVariants] CodingVariants(id = var.id, name = var.name, hgvsp = var.hgvsp, protein_id = var.protein_id, uniprot_name = var.uniprot_name, gene_name = var.gene_name, amino_acid_position = var.amino_acid_position, alt_amino_acid = var.alt_amino_acid, transcript_id = var.transcript_id, page = 0, limit = var.limit)
+> array[CodingVariant31] CodingVariants(id = var.id, name = var.name, hgvsp = var.hgvsp, protein_id = var.protein_id, uniprot_name = var.uniprot_name, gene_name = var.gene_name, amino_acid_position = var.amino_acid_position, alt_amino_acid = var.alt_amino_acid, transcript_id = var.transcript_id, page = 0, limit = var.limit)
 
 
 
@@ -410,7 +412,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**array[CodingVariants]**](CodingVariants.md)
+[**array[CodingVariant31]**](CodingVariant31.md)
 
 ### Authorization
 
@@ -609,8 +611,94 @@ No authorization required
 | **404** | Not found |  -  |
 | **500** | Internal server error |  -  |
 
+# **CodingVariantsFromProteinsProteins**
+> array[CodingVariantsFromProteinsProteins] CodingVariantsFromProteinsProteins(protein_id = var.protein_id, protein_name = var.protein_name, uniprot_name = var.uniprot_name, uniprot_full_name = var.uniprot_full_name, dbxrefs = var.dbxrefs, associated_protein_id = var.associated_protein_id, associated_protein_name = var.associated_protein_name, associated_uniprot_name = var.associated_uniprot_name, associated_uniprot_full_name = var.associated_uniprot_full_name, associated_dbxrefs = var.associated_dbxrefs, method = var.method, files_fileset = var.files_fileset, consensus_score = var.consensus_score, wt_consensus_score = var.wt_consensus_score, log2_fc = var.log2_fc, organism = "Homo sapiens", verbose = "false", page = 0, limit = var.limit)
+
+
+
+Retrieve coding variants tested against a protein-protein interaction (PPI), from Vidal-lab arrayed semi-qY2H assays. consensus_score/wt_consensus_score are arrayed semi-qY2H interaction scores for the variant and reference PPI; log2FC is their log2 fold change.<br>     At least one of these fields is required (either protein in the pair): protein_id, protein_name, uniprot_name, uniprot_full_name, dbxrefs, associated_protein_id, associated_protein_name, associated_uniprot_name, associated_uniprot_full_name, associated_dbxrefs. consensus_score, wt_consensus_score, and log2FC accept gt:, gte:, lt:, lte:.<br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class=\"method-examples\"> <strong>Examples by method</strong> <p class=\"method-example-description\">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class=\"method-example-tabs\"> <button class=\"method-example-tab is-active\" data-method-example-tab=\"semi-qy2h\">Arrayed semi-qY2H</button> </div> <div class=\"method-example-panel is-active\" data-method-example-panel=\"semi-qy2h\"> <strong>Arrayed semi-qY2H:</strong> <div class=\"method-query-example\"> <strong>Single interaction pair</strong>  <ul> <li>protein_name = ACSF3</li> <li>associated_protein_name = KRT40</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>protein_name = ACSF3</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> </div> </div>
+
+### Example
+```R
+library(igvfcatalogclient)
+
+# prepare function argument(s)
+var_protein_id <- "protein_id_example" # character |  (Optional)
+var_protein_name <- "protein_name_example" # character |  (Optional)
+var_uniprot_name <- "uniprot_name_example" # character |  (Optional)
+var_uniprot_full_name <- "uniprot_full_name_example" # character |  (Optional)
+var_dbxrefs <- "dbxrefs_example" # character |  (Optional)
+var_associated_protein_id <- "associated_protein_id_example" # character |  (Optional)
+var_associated_protein_name <- "associated_protein_name_example" # character |  (Optional)
+var_associated_uniprot_name <- "associated_uniprot_name_example" # character |  (Optional)
+var_associated_uniprot_full_name <- "associated_uniprot_full_name_example" # character |  (Optional)
+var_associated_dbxrefs <- "associated_dbxrefs_example" # character |  (Optional)
+var_method <- "method_example" # character |  (Optional)
+var_files_fileset <- "files_fileset_example" # character |  (Optional)
+var_consensus_score <- "consensus_score_example" # character |  (Optional)
+var_wt_consensus_score <- "wt_consensus_score_example" # character |  (Optional)
+var_log2_fc <- "log2_fc_example" # character |  (Optional)
+var_organism <- "Homo sapiens" # character |  (Optional)
+var_verbose <- "false" # character |  (Optional)
+var_page <- 0 # integer |  (Optional)
+var_limit <- 56 # integer |  (Optional)
+
+api_instance <- IgvfCatalogApi$new()
+# to save the result into a file, simply add the optional `data_file` parameter, e.g.
+# result <- api_instance$CodingVariantsFromProteinsProteins(protein_id = var_protein_id, protein_name = var_protein_name, uniprot_name = var_uniprot_name, uniprot_full_name = var_uniprot_full_name, dbxrefs = var_dbxrefs, associated_protein_id = var_associated_protein_id, associated_protein_name = var_associated_protein_name, associated_uniprot_name = var_associated_uniprot_name, associated_uniprot_full_name = var_associated_uniprot_full_name, associated_dbxrefs = var_associated_dbxrefs, method = var_method, files_fileset = var_files_fileset, consensus_score = var_consensus_score, wt_consensus_score = var_wt_consensus_score, log2_fc = var_log2_fc, organism = var_organism, verbose = var_verbose, page = var_page, limit = var_limitdata_file = "result.txt")
+result <- api_instance$CodingVariantsFromProteinsProteins(protein_id = var_protein_id, protein_name = var_protein_name, uniprot_name = var_uniprot_name, uniprot_full_name = var_uniprot_full_name, dbxrefs = var_dbxrefs, associated_protein_id = var_associated_protein_id, associated_protein_name = var_associated_protein_name, associated_uniprot_name = var_associated_uniprot_name, associated_uniprot_full_name = var_associated_uniprot_full_name, associated_dbxrefs = var_associated_dbxrefs, method = var_method, files_fileset = var_files_fileset, consensus_score = var_consensus_score, wt_consensus_score = var_wt_consensus_score, log2_fc = var_log2_fc, organism = var_organism, verbose = var_verbose, page = var_page, limit = var_limit)
+dput(result)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **protein_id** | **character**|  | [optional] 
+ **protein_name** | **character**|  | [optional] 
+ **uniprot_name** | **character**|  | [optional] 
+ **uniprot_full_name** | **character**|  | [optional] 
+ **dbxrefs** | **character**|  | [optional] 
+ **associated_protein_id** | **character**|  | [optional] 
+ **associated_protein_name** | **character**|  | [optional] 
+ **associated_uniprot_name** | **character**|  | [optional] 
+ **associated_uniprot_full_name** | **character**|  | [optional] 
+ **associated_dbxrefs** | **character**|  | [optional] 
+ **method** | Enum [Arrayed semi-qY2H] |  | [optional] 
+ **files_fileset** | **character**|  | [optional] 
+ **consensus_score** | **character**|  | [optional] 
+ **wt_consensus_score** | **character**|  | [optional] 
+ **log2_fc** | **character**|  | [optional] 
+ **organism** | Enum [Homo sapiens] |  | [optional] [default to &quot;Homo sapiens&quot;]
+ **verbose** | Enum [true, false] |  | [optional] [default to &quot;false&quot;]
+ **page** | **integer**|  | [optional] [default to 0]
+ **limit** | **integer**|  | [optional] 
+
+### Return type
+
+[**array[CodingVariantsFromProteinsProteins]**](CodingVariantsFromProteinsProteins.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+| **400** | Invalid input data |  -  |
+| **401** | Authorization not provided |  -  |
+| **403** | Insufficient access |  -  |
+| **404** | Not found |  -  |
+| **500** | Internal server error |  -  |
+
 # **CodingVariantsFromVariants**
-> array[CodingVariants] CodingVariantsFromVariants(spdi = var.spdi, hgvs = var.hgvs, ca_id = var.ca_id, variant_id = var.variant_id, page = 0, limit = var.limit)
+> array[CodingVariant31] CodingVariantsFromVariants(spdi = var.spdi, hgvs = var.hgvs, ca_id = var.ca_id, variant_id = var.variant_id, page = 0, limit = var.limit)
 
 
 
@@ -648,7 +736,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**array[CodingVariants]**](CodingVariants.md)
+[**array[CodingVariant31]**](CodingVariant31.md)
 
 ### Authorization
 
@@ -4861,7 +4949,7 @@ No authorization required
 | **500** | Internal server error |  -  |
 
 # **ProteinsProteins**
-> array[ProteinsProteins] ProteinsProteins(protein_id = var.protein_id, protein_name = var.protein_name, uniprot_name = var.uniprot_name, uniprot_full_name = var.uniprot_full_name, dbxrefs = var.dbxrefs, associated_protein_id = var.associated_protein_id, associated_protein_name = var.associated_protein_name, associated_uniprot_name = var.associated_uniprot_name, associated_uniprot_full_name = var.associated_uniprot_full_name, associated_dbxrefs = var.associated_dbxrefs, pmid = var.pmid, detection_method = var.detection_method, interaction_type = var.interaction_type, label = var.label, method = var.method, source = var.source, files_fileset = var.files_fileset, organism = "Homo sapiens", verbose = "false", page = 0, limit = var.limit)
+> array[ProteinsProteins19] ProteinsProteins(protein_id = var.protein_id, protein_name = var.protein_name, uniprot_name = var.uniprot_name, uniprot_full_name = var.uniprot_full_name, dbxrefs = var.dbxrefs, associated_protein_id = var.associated_protein_id, associated_protein_name = var.associated_protein_name, associated_uniprot_name = var.associated_uniprot_name, associated_uniprot_full_name = var.associated_uniprot_full_name, associated_dbxrefs = var.associated_dbxrefs, pmid = var.pmid, detection_method = var.detection_method, interaction_type = var.interaction_type, label = var.label, method = var.method, source = var.source, files_fileset = var.files_fileset, organism = "Homo sapiens", verbose = "false", page = 0, limit = var.limit)
 
 
 
@@ -4929,7 +5017,97 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**array[ProteinsProteins]**](ProteinsProteins.md)
+[**array[ProteinsProteins19]**](ProteinsProteins19.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful response |  -  |
+| **400** | Invalid input data |  -  |
+| **401** | Authorization not provided |  -  |
+| **403** | Insufficient access |  -  |
+| **404** | Not found |  -  |
+| **500** | Internal server error |  -  |
+
+# **ProteinsProteinsFromCodingVariants**
+> array[CodingVariantsFromProteinsProteins] ProteinsProteinsFromCodingVariants(coding_variant_name = var.coding_variant_name, hgvsp = var.hgvsp, protein_id = var.protein_id, uniprot_name = var.uniprot_name, gene_name = var.gene_name, amino_acid_position = var.amino_acid_position, alt_amino_acid = var.alt_amino_acid, transcript_id = var.transcript_id, associated_protein_id = var.associated_protein_id, associated_protein_name = var.associated_protein_name, associated_uniprot_name = var.associated_uniprot_name, associated_dbxrefs = var.associated_dbxrefs, method = var.method, files_fileset = var.files_fileset, consensus_score = var.consensus_score, wt_consensus_score = var.wt_consensus_score, log2_fc = var.log2_fc, organism = "Homo sapiens", verbose = "false", page = 0, limit = var.limit)
+
+
+
+Retrieve protein-protein interactions (PPI) tested against a coding variant, from Vidal-lab arrayed semi-qY2H assays. consensus_score/wt_consensus_score are arrayed semi-qY2H interaction scores for the variant and reference PPI; log2FC is their log2 fold change.<br>     At least one of these fields is required: coding_variant_name, hgvsp, protein_id, uniprot_name, gene_name, amino_acid_position, alt_amino_acid, transcript_id. Optionally narrow to a specific interaction partner with associated_protein_id, associated_protein_name, associated_uniprot_name, or associated_dbxrefs. consensus_score, wt_consensus_score, and log2FC accept gt:, gte:, lt:, lte:.<br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class=\"method-examples\"> <strong>Examples by method</strong> <p class=\"method-example-description\">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class=\"method-example-tabs\"> <button class=\"method-example-tab is-active\" data-method-example-tab=\"semi-qy2h\">Arrayed semi-qY2H</button> </div> <div class=\"method-example-panel is-active\" data-method-example-panel=\"semi-qy2h\"> <strong>Arrayed semi-qY2H:</strong> <div class=\"method-query-example\"> <strong>Single result</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Pro243Leu_c.728C-T</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> <div class=\"method-query-example\"> <strong>Narrowed to a specific interaction partner</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Pro243Leu_c.728C-T</li> <li>associated_protein_name = KRT40</li> </ul> </div> <div class=\"method-query-example\"> <strong>Group results</strong>  <ul> <li>gene_name = ACSF3</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> </div> </div>
+
+### Example
+```R
+library(igvfcatalogclient)
+
+# prepare function argument(s)
+var_coding_variant_name <- "coding_variant_name_example" # character |  (Optional)
+var_hgvsp <- "hgvsp_example" # character |  (Optional)
+var_protein_id <- "protein_id_example" # character |  (Optional)
+var_uniprot_name <- "uniprot_name_example" # character |  (Optional)
+var_gene_name <- "gene_name_example" # character |  (Optional)
+var_amino_acid_position <- "amino_acid_position_example" # character |  (Optional)
+var_alt_amino_acid <- "alt_amino_acid_example" # character |  (Optional)
+var_transcript_id <- "transcript_id_example" # character |  (Optional)
+var_associated_protein_id <- "associated_protein_id_example" # character |  (Optional)
+var_associated_protein_name <- "associated_protein_name_example" # character |  (Optional)
+var_associated_uniprot_name <- "associated_uniprot_name_example" # character |  (Optional)
+var_associated_dbxrefs <- "associated_dbxrefs_example" # character |  (Optional)
+var_method <- "method_example" # character |  (Optional)
+var_files_fileset <- "files_fileset_example" # character |  (Optional)
+var_consensus_score <- "consensus_score_example" # character |  (Optional)
+var_wt_consensus_score <- "wt_consensus_score_example" # character |  (Optional)
+var_log2_fc <- "log2_fc_example" # character |  (Optional)
+var_organism <- "Homo sapiens" # character |  (Optional)
+var_verbose <- "false" # character |  (Optional)
+var_page <- 0 # integer |  (Optional)
+var_limit <- 56 # integer |  (Optional)
+
+api_instance <- IgvfCatalogApi$new()
+# to save the result into a file, simply add the optional `data_file` parameter, e.g.
+# result <- api_instance$ProteinsProteinsFromCodingVariants(coding_variant_name = var_coding_variant_name, hgvsp = var_hgvsp, protein_id = var_protein_id, uniprot_name = var_uniprot_name, gene_name = var_gene_name, amino_acid_position = var_amino_acid_position, alt_amino_acid = var_alt_amino_acid, transcript_id = var_transcript_id, associated_protein_id = var_associated_protein_id, associated_protein_name = var_associated_protein_name, associated_uniprot_name = var_associated_uniprot_name, associated_dbxrefs = var_associated_dbxrefs, method = var_method, files_fileset = var_files_fileset, consensus_score = var_consensus_score, wt_consensus_score = var_wt_consensus_score, log2_fc = var_log2_fc, organism = var_organism, verbose = var_verbose, page = var_page, limit = var_limitdata_file = "result.txt")
+result <- api_instance$ProteinsProteinsFromCodingVariants(coding_variant_name = var_coding_variant_name, hgvsp = var_hgvsp, protein_id = var_protein_id, uniprot_name = var_uniprot_name, gene_name = var_gene_name, amino_acid_position = var_amino_acid_position, alt_amino_acid = var_alt_amino_acid, transcript_id = var_transcript_id, associated_protein_id = var_associated_protein_id, associated_protein_name = var_associated_protein_name, associated_uniprot_name = var_associated_uniprot_name, associated_dbxrefs = var_associated_dbxrefs, method = var_method, files_fileset = var_files_fileset, consensus_score = var_consensus_score, wt_consensus_score = var_wt_consensus_score, log2_fc = var_log2_fc, organism = var_organism, verbose = var_verbose, page = var_page, limit = var_limit)
+dput(result)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **coding_variant_name** | **character**|  | [optional] 
+ **hgvsp** | **character**|  | [optional] 
+ **protein_id** | **character**|  | [optional] 
+ **uniprot_name** | **character**|  | [optional] 
+ **gene_name** | **character**|  | [optional] 
+ **amino_acid_position** | **character**|  | [optional] 
+ **alt_amino_acid** | Enum [A, C, D, E, F, G, H, I, K, L, M, N, P, Q, R, S, T, V, W, Y, *] |  | [optional] 
+ **transcript_id** | **character**|  | [optional] 
+ **associated_protein_id** | **character**|  | [optional] 
+ **associated_protein_name** | **character**|  | [optional] 
+ **associated_uniprot_name** | **character**|  | [optional] 
+ **associated_dbxrefs** | **character**|  | [optional] 
+ **method** | Enum [Arrayed semi-qY2H] |  | [optional] 
+ **files_fileset** | **character**|  | [optional] 
+ **consensus_score** | **character**|  | [optional] 
+ **wt_consensus_score** | **character**|  | [optional] 
+ **log2_fc** | **character**|  | [optional] 
+ **organism** | Enum [Homo sapiens] |  | [optional] [default to &quot;Homo sapiens&quot;]
+ **verbose** | Enum [true, false] |  | [optional] [default to &quot;false&quot;]
+ **page** | **integer**|  | [optional] [default to 0]
+ **limit** | **integer**|  | [optional] 
+
+### Return type
+
+[**array[CodingVariantsFromProteinsProteins]**](CodingVariantsFromProteinsProteins.md)
 
 ### Authorization
 

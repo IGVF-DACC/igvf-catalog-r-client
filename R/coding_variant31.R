@@ -1,11 +1,11 @@
-#' Create a new CodingVariants
+#' Create a new CodingVariant31
 #'
 #' @description
-#' CodingVariants Class
+#' CodingVariant31 Class
 #'
 #' @docType class
-#' @title CodingVariants
-#' @description CodingVariants Class
+#' @title CodingVariant31
+#' @description CodingVariant31 Class
 #' @format An \code{R6Class} generator object
 #' @field _id  character
 #' @field name  character
@@ -41,8 +41,8 @@
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
-CodingVariants <- R6::R6Class(
-  "CodingVariants",
+CodingVariant31 <- R6::R6Class(
+  "CodingVariant31",
   public = list(
     `_id` = NULL,
     `name` = NULL,
@@ -77,7 +77,7 @@ CodingVariants <- R6::R6Class(
     `source_url` = NULL,
 
     #' @description
-    #' Initialize a new CodingVariants class.
+    #' Initialize a new CodingVariant31 class.
     #'
     #' @param _id _id
     #' @param name name
@@ -258,9 +258,9 @@ CodingVariants <- R6::R6Class(
     #'
     #' Convert the R6 object to a list to work more easily with other tooling.
     #'
-    #' @return CodingVariants as a base R list.
+    #' @return CodingVariant31 as a base R list.
     #' @examples
-    #' # convert array of CodingVariants (x) to a data frame
+    #' # convert array of CodingVariant31 (x) to a data frame
     #' \dontrun{
     #' library(purrr)
     #' library(tibble)
@@ -272,143 +272,143 @@ CodingVariants <- R6::R6Class(
     },
 
     #' @description
-    #' Convert CodingVariants to a base R type
+    #' Convert CodingVariant31 to a base R type
     #'
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
-      CodingVariantsObject <- list()
+      CodingVariant31Object <- list()
       if (!is.null(self$`_id`)) {
-        CodingVariantsObject[["_id"]] <-
+        CodingVariant31Object[["_id"]] <-
           self$`_id`
       }
       if (!is.null(self$`name`)) {
-        CodingVariantsObject[["name"]] <-
+        CodingVariant31Object[["name"]] <-
           self$`name`
       }
       if (!is.null(self$`ref`)) {
-        CodingVariantsObject[["ref"]] <-
+        CodingVariant31Object[["ref"]] <-
           self$`ref`
       }
       if (!is.null(self$`alt`)) {
-        CodingVariantsObject[["alt"]] <-
+        CodingVariant31Object[["alt"]] <-
           self$`alt`
       }
       if (!is.null(self$`protein_name`)) {
-        CodingVariantsObject[["protein_name"]] <-
+        CodingVariant31Object[["protein_name"]] <-
           self$`protein_name`
       }
       if (!is.null(self$`protein_id`)) {
-        CodingVariantsObject[["protein_id"]] <-
+        CodingVariant31Object[["protein_id"]] <-
           self$`protein_id`
       }
       if (!is.null(self$`gene_name`)) {
-        CodingVariantsObject[["gene_name"]] <-
+        CodingVariant31Object[["gene_name"]] <-
           self$`gene_name`
       }
       if (!is.null(self$`transcript_id`)) {
-        CodingVariantsObject[["transcript_id"]] <-
+        CodingVariant31Object[["transcript_id"]] <-
           self$`transcript_id`
       }
       if (!is.null(self$`aapos`)) {
-        CodingVariantsObject[["aapos"]] <-
+        CodingVariant31Object[["aapos"]] <-
           self$`aapos`
       }
       if (!is.null(self$`hgvsp`)) {
-        CodingVariantsObject[["hgvsp"]] <-
+        CodingVariant31Object[["hgvsp"]] <-
           self$`hgvsp`
       }
       if (!is.null(self$`hgvsc`)) {
-        CodingVariantsObject[["hgvsc"]] <-
+        CodingVariant31Object[["hgvsc"]] <-
           self$`hgvsc`
       }
       if (!is.null(self$`refcodon`)) {
-        CodingVariantsObject[["refcodon"]] <-
+        CodingVariant31Object[["refcodon"]] <-
           self$`refcodon`
       }
       if (!is.null(self$`codonpos`)) {
-        CodingVariantsObject[["codonpos"]] <-
+        CodingVariant31Object[["codonpos"]] <-
           self$`codonpos`
       }
       if (!is.null(self$`SIFT_score`)) {
-        CodingVariantsObject[["SIFT_score"]] <-
+        CodingVariant31Object[["SIFT_score"]] <-
           self$`SIFT_score`
       }
       if (!is.null(self$`SIFT4G_score`)) {
-        CodingVariantsObject[["SIFT4G_score"]] <-
+        CodingVariant31Object[["SIFT4G_score"]] <-
           self$`SIFT4G_score`
       }
       if (!is.null(self$`Polyphen2_HDIV_score`)) {
-        CodingVariantsObject[["Polyphen2_HDIV_score"]] <-
+        CodingVariant31Object[["Polyphen2_HDIV_score"]] <-
           self$`Polyphen2_HDIV_score`
       }
       if (!is.null(self$`Polyphen2_HVAR_score`)) {
-        CodingVariantsObject[["Polyphen2_HVAR_score"]] <-
+        CodingVariant31Object[["Polyphen2_HVAR_score"]] <-
           self$`Polyphen2_HVAR_score`
       }
       if (!is.null(self$`VEST4_score`)) {
-        CodingVariantsObject[["VEST4_score"]] <-
+        CodingVariant31Object[["VEST4_score"]] <-
           self$`VEST4_score`
       }
       if (!is.null(self$`REVEL_score`)) {
-        CodingVariantsObject[["REVEL_score"]] <-
+        CodingVariant31Object[["REVEL_score"]] <-
           self$`REVEL_score`
       }
       if (!is.null(self$`MutPred_score`)) {
-        CodingVariantsObject[["MutPred_score"]] <-
+        CodingVariant31Object[["MutPred_score"]] <-
           self$`MutPred_score`
       }
       if (!is.null(self$`BayesDel_addAF_score`)) {
-        CodingVariantsObject[["BayesDel_addAF_score"]] <-
+        CodingVariant31Object[["BayesDel_addAF_score"]] <-
           self$`BayesDel_addAF_score`
       }
       if (!is.null(self$`BayesDel_noAF_score`)) {
-        CodingVariantsObject[["BayesDel_noAF_score"]] <-
+        CodingVariant31Object[["BayesDel_noAF_score"]] <-
           self$`BayesDel_noAF_score`
       }
       if (!is.null(self$`VARITY_R_score`)) {
-        CodingVariantsObject[["VARITY_R_score"]] <-
+        CodingVariant31Object[["VARITY_R_score"]] <-
           self$`VARITY_R_score`
       }
       if (!is.null(self$`VARITY_ER_score`)) {
-        CodingVariantsObject[["VARITY_ER_score"]] <-
+        CodingVariant31Object[["VARITY_ER_score"]] <-
           self$`VARITY_ER_score`
       }
       if (!is.null(self$`VARITY_R_LOO_score`)) {
-        CodingVariantsObject[["VARITY_R_LOO_score"]] <-
+        CodingVariant31Object[["VARITY_R_LOO_score"]] <-
           self$`VARITY_R_LOO_score`
       }
       if (!is.null(self$`VARITY_ER_LOO_score`)) {
-        CodingVariantsObject[["VARITY_ER_LOO_score"]] <-
+        CodingVariant31Object[["VARITY_ER_LOO_score"]] <-
           self$`VARITY_ER_LOO_score`
       }
       if (!is.null(self$`ESM1b_score`)) {
-        CodingVariantsObject[["ESM1b_score"]] <-
+        CodingVariant31Object[["ESM1b_score"]] <-
           self$`ESM1b_score`
       }
       if (!is.null(self$`AlphaMissense_score`)) {
-        CodingVariantsObject[["AlphaMissense_score"]] <-
+        CodingVariant31Object[["AlphaMissense_score"]] <-
           self$`AlphaMissense_score`
       }
       if (!is.null(self$`CADD_raw_score`)) {
-        CodingVariantsObject[["CADD_raw_score"]] <-
+        CodingVariant31Object[["CADD_raw_score"]] <-
           self$`CADD_raw_score`
       }
       if (!is.null(self$`source`)) {
-        CodingVariantsObject[["source"]] <-
+        CodingVariant31Object[["source"]] <-
           self$`source`
       }
       if (!is.null(self$`source_url`)) {
-        CodingVariantsObject[["source_url"]] <-
+        CodingVariant31Object[["source_url"]] <-
           self$`source_url`
       }
-      return(CodingVariantsObject)
+      return(CodingVariant31Object)
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of CodingVariants
+    #' Deserialize JSON string into an instance of CodingVariant31
     #'
     #' @param input_json the JSON input
-    #' @return the instance of CodingVariants
+    #' @return the instance of CodingVariant31
     fromJSON = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       if (!is.null(this_object$`_id`)) {
@@ -511,7 +511,7 @@ CodingVariants <- R6::R6Class(
     #' To JSON String
     #' 
     #' @param ... Parameters passed to `jsonlite::toJSON`
-    #' @return CodingVariants in JSON format
+    #' @return CodingVariant31 in JSON format
     toJSONString = function(...) {
       simple <- self$toSimpleType()
       json <- jsonlite::toJSON(simple, auto_unbox = TRUE, digits = NA, ...)
@@ -519,10 +519,10 @@ CodingVariants <- R6::R6Class(
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of CodingVariants
+    #' Deserialize JSON string into an instance of CodingVariant31
     #'
     #' @param input_json the JSON input
-    #' @return the instance of CodingVariants
+    #' @return the instance of CodingVariant31
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       self$`_id` <- this_object$`_id`
@@ -560,7 +560,7 @@ CodingVariants <- R6::R6Class(
     },
 
     #' @description
-    #' Validate JSON input with respect to CodingVariants and throw an exception if invalid
+    #' Validate JSON input with respect to CodingVariant31 and throw an exception if invalid
     #'
     #' @param input the JSON input
     validateJSON = function(input) {
@@ -571,7 +571,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `_id`. Must be a string:", input_json$`_id`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `_id` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `_id` is missing."))
       }
       # check the required field `name`
       if (!is.null(input_json$`name`)) {
@@ -579,7 +579,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `name`. Must be a string:", input_json$`name`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `name` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `name` is missing."))
       }
       # check the required field `ref`
       if (!is.null(input_json$`ref`)) {
@@ -587,7 +587,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `ref`. Must be a string:", input_json$`ref`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `ref` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `ref` is missing."))
       }
       # check the required field `alt`
       if (!is.null(input_json$`alt`)) {
@@ -595,7 +595,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `alt`. Must be a string:", input_json$`alt`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `alt` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `alt` is missing."))
       }
       # check the required field `protein_name`
       if (!is.null(input_json$`protein_name`)) {
@@ -603,7 +603,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `protein_name`. Must be a string:", input_json$`protein_name`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `protein_name` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `protein_name` is missing."))
       }
       # check the required field `protein_id`
       if (!is.null(input_json$`protein_id`)) {
@@ -611,7 +611,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `protein_id`. Must be a string:", input_json$`protein_id`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `protein_id` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `protein_id` is missing."))
       }
       # check the required field `gene_name`
       if (!is.null(input_json$`gene_name`)) {
@@ -619,7 +619,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `gene_name`. Must be a string:", input_json$`gene_name`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `gene_name` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `gene_name` is missing."))
       }
       # check the required field `transcript_id`
       if (!is.null(input_json$`transcript_id`)) {
@@ -627,12 +627,12 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `transcript_id`. Must be a string:", input_json$`transcript_id`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `transcript_id` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `transcript_id` is missing."))
       }
       # check the required field `aapos`
       if (!is.null(input_json$`aapos`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `aapos` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `aapos` is missing."))
       }
       # check the required field `hgvsp`
       if (!is.null(input_json$`hgvsp`)) {
@@ -640,7 +640,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `hgvsp`. Must be a string:", input_json$`hgvsp`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `hgvsp` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `hgvsp` is missing."))
       }
       # check the required field `refcodon`
       if (!is.null(input_json$`refcodon`)) {
@@ -648,92 +648,92 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `refcodon`. Must be a string:", input_json$`refcodon`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `refcodon` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `refcodon` is missing."))
       }
       # check the required field `codonpos`
       if (!is.null(input_json$`codonpos`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `codonpos` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `codonpos` is missing."))
       }
       # check the required field `SIFT_score`
       if (!is.null(input_json$`SIFT_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `SIFT_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `SIFT_score` is missing."))
       }
       # check the required field `SIFT4G_score`
       if (!is.null(input_json$`SIFT4G_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `SIFT4G_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `SIFT4G_score` is missing."))
       }
       # check the required field `Polyphen2_HDIV_score`
       if (!is.null(input_json$`Polyphen2_HDIV_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `Polyphen2_HDIV_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `Polyphen2_HDIV_score` is missing."))
       }
       # check the required field `Polyphen2_HVAR_score`
       if (!is.null(input_json$`Polyphen2_HVAR_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `Polyphen2_HVAR_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `Polyphen2_HVAR_score` is missing."))
       }
       # check the required field `VEST4_score`
       if (!is.null(input_json$`VEST4_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `VEST4_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `VEST4_score` is missing."))
       }
       # check the required field `REVEL_score`
       if (!is.null(input_json$`REVEL_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `REVEL_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `REVEL_score` is missing."))
       }
       # check the required field `MutPred_score`
       if (!is.null(input_json$`MutPred_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `MutPred_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `MutPred_score` is missing."))
       }
       # check the required field `BayesDel_addAF_score`
       if (!is.null(input_json$`BayesDel_addAF_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `BayesDel_addAF_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `BayesDel_addAF_score` is missing."))
       }
       # check the required field `BayesDel_noAF_score`
       if (!is.null(input_json$`BayesDel_noAF_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `BayesDel_noAF_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `BayesDel_noAF_score` is missing."))
       }
       # check the required field `VARITY_R_score`
       if (!is.null(input_json$`VARITY_R_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `VARITY_R_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `VARITY_R_score` is missing."))
       }
       # check the required field `VARITY_ER_score`
       if (!is.null(input_json$`VARITY_ER_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `VARITY_ER_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `VARITY_ER_score` is missing."))
       }
       # check the required field `VARITY_R_LOO_score`
       if (!is.null(input_json$`VARITY_R_LOO_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `VARITY_R_LOO_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `VARITY_R_LOO_score` is missing."))
       }
       # check the required field `VARITY_ER_LOO_score`
       if (!is.null(input_json$`VARITY_ER_LOO_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `VARITY_ER_LOO_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `VARITY_ER_LOO_score` is missing."))
       }
       # check the required field `ESM1b_score`
       if (!is.null(input_json$`ESM1b_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `ESM1b_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `ESM1b_score` is missing."))
       }
       # check the required field `AlphaMissense_score`
       if (!is.null(input_json$`AlphaMissense_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `AlphaMissense_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `AlphaMissense_score` is missing."))
       }
       # check the required field `CADD_raw_score`
       if (!is.null(input_json$`CADD_raw_score`)) {
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `CADD_raw_score` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `CADD_raw_score` is missing."))
       }
       # check the required field `source`
       if (!is.null(input_json$`source`)) {
@@ -741,7 +741,7 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `source`. Must be a string:", input_json$`source`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `source` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `source` is missing."))
       }
       # check the required field `source_url`
       if (!is.null(input_json$`source_url`)) {
@@ -749,14 +749,14 @@ CodingVariants <- R6::R6Class(
           stop(paste("Error! Invalid data for `source_url`. Must be a string:", input_json$`source_url`))
         }
       } else {
-        stop(paste("The JSON input `", input, "` is invalid for CodingVariants: the required field `source_url` is missing."))
+        stop(paste("The JSON input `", input, "` is invalid for CodingVariant31: the required field `source_url` is missing."))
       }
     },
 
     #' @description
     #' To string (JSON format)
     #'
-    #' @return String representation of CodingVariants
+    #' @return String representation of CodingVariant31
     toString = function() {
       self$toJSONString()
     },
@@ -819,13 +819,13 @@ CodingVariants <- R6::R6Class(
   lock_class = TRUE
 )
 ## Uncomment below to unlock the class to allow modifications of the method or field
-# CodingVariants$unlock()
+# CodingVariant31$unlock()
 #
 ## Below is an example to define the print function
-# CodingVariants$set("public", "print", function(...) {
+# CodingVariant31$set("public", "print", function(...) {
 #   print(jsonlite::prettify(self$toJSONString()))
 #   invisible(self)
 # })
 ## Uncomment below to lock the class to prevent modifications to the method or field
-# CodingVariants$lock()
+# CodingVariant31$lock()
 

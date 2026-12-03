@@ -8,8 +8,6 @@
 #' @description ProteinsProteins Class
 #' @format An \code{R6Class} generator object
 #' @field _id  character
-#' @field protein_1  \link{ProteinsProteinsProtein1}
-#' @field protein_2  \link{ProteinsProteinsProtein1}
 #' @field detection_method  character
 #' @field detection_method_code  character
 #' @field interaction_type  list(character)
@@ -25,7 +23,8 @@
 #' @field pmids  list(character)
 #' @field name  character
 #' @field files_filesets  character [optional]
-#' @field preferred_assay_titles  list(character) [optional]
+#' @field protein_1  character
+#' @field protein_2  character
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
@@ -33,8 +32,6 @@ ProteinsProteins <- R6::R6Class(
   "ProteinsProteins",
   public = list(
     `_id` = NULL,
-    `protein_1` = NULL,
-    `protein_2` = NULL,
     `detection_method` = NULL,
     `detection_method_code` = NULL,
     `interaction_type` = NULL,
@@ -50,14 +47,13 @@ ProteinsProteins <- R6::R6Class(
     `pmids` = NULL,
     `name` = NULL,
     `files_filesets` = NULL,
-    `preferred_assay_titles` = NULL,
+    `protein_1` = NULL,
+    `protein_2` = NULL,
 
     #' @description
     #' Initialize a new ProteinsProteins class.
     #'
     #' @param _id _id
-    #' @param protein_1 protein_1
-    #' @param protein_2 protein_2
     #' @param detection_method detection_method
     #' @param detection_method_code detection_method_code
     #' @param interaction_type interaction_type
@@ -72,23 +68,16 @@ ProteinsProteins <- R6::R6Class(
     #' @param organism organism
     #' @param pmids pmids
     #' @param name name
+    #' @param protein_1 protein_1
+    #' @param protein_2 protein_2
     #' @param files_filesets files_filesets
-    #' @param preferred_assay_titles preferred_assay_titles
     #' @param ... Other optional arguments.
-    initialize = function(`_id`, `protein_1`, `protein_2`, `detection_method`, `detection_method_code`, `interaction_type`, `interaction_type_code`, `confidence_value_biogrid`, `confidence_value_intact`, `label`, `class`, `method`, `source_url`, `source`, `organism`, `pmids`, `name`, `files_filesets` = NULL, `preferred_assay_titles` = NULL, ...) {
+    initialize = function(`_id`, `detection_method`, `detection_method_code`, `interaction_type`, `interaction_type_code`, `confidence_value_biogrid`, `confidence_value_intact`, `label`, `class`, `method`, `source_url`, `source`, `organism`, `pmids`, `name`, `protein_1`, `protein_2`, `files_filesets` = NULL, ...) {
       if (!missing(`_id`)) {
         if (!(is.character(`_id`) && length(`_id`) == 1)) {
           stop(paste("Error! Invalid data for `_id`. Must be a string:", `_id`))
         }
         self$`_id` <- `_id`
-      }
-      if (!missing(`protein_1`)) {
-        stopifnot(R6::is.R6(`protein_1`))
-        self$`protein_1` <- `protein_1`
-      }
-      if (!missing(`protein_2`)) {
-        stopifnot(R6::is.R6(`protein_2`))
-        self$`protein_2` <- `protein_2`
       }
       if (!missing(`detection_method`)) {
         if (!(is.character(`detection_method`) && length(`detection_method`) == 1)) {
@@ -165,16 +154,23 @@ ProteinsProteins <- R6::R6Class(
         }
         self$`name` <- `name`
       }
+      if (!missing(`protein_1`)) {
+        if (!(is.character(`protein_1`) && length(`protein_1`) == 1)) {
+          stop(paste("Error! Invalid data for `protein_1`. Must be a string:", `protein_1`))
+        }
+        self$`protein_1` <- `protein_1`
+      }
+      if (!missing(`protein_2`)) {
+        if (!(is.character(`protein_2`) && length(`protein_2`) == 1)) {
+          stop(paste("Error! Invalid data for `protein_2`. Must be a string:", `protein_2`))
+        }
+        self$`protein_2` <- `protein_2`
+      }
       if (!is.null(`files_filesets`)) {
         if (!(is.character(`files_filesets`) && length(`files_filesets`) == 1)) {
           stop(paste("Error! Invalid data for `files_filesets`. Must be a string:", `files_filesets`))
         }
         self$`files_filesets` <- `files_filesets`
-      }
-      if (!is.null(`preferred_assay_titles`)) {
-        stopifnot(is.vector(`preferred_assay_titles`), length(`preferred_assay_titles`) != 0)
-        sapply(`preferred_assay_titles`, function(x) stopifnot(is.character(x)))
-        self$`preferred_assay_titles` <- `preferred_assay_titles`
       }
     },
 
@@ -212,14 +208,6 @@ ProteinsProteins <- R6::R6Class(
       if (!is.null(self$`_id`)) {
         ProteinsProteinsObject[["_id"]] <-
           self$`_id`
-      }
-      if (!is.null(self$`protein_1`)) {
-        ProteinsProteinsObject[["protein_1"]] <-
-          self$`protein_1`$toSimpleType()
-      }
-      if (!is.null(self$`protein_2`)) {
-        ProteinsProteinsObject[["protein_2"]] <-
-          self$`protein_2`$toSimpleType()
       }
       if (!is.null(self$`detection_method`)) {
         ProteinsProteinsObject[["detection_method"]] <-
@@ -281,9 +269,13 @@ ProteinsProteins <- R6::R6Class(
         ProteinsProteinsObject[["files_filesets"]] <-
           self$`files_filesets`
       }
-      if (!is.null(self$`preferred_assay_titles`)) {
-        ProteinsProteinsObject[["preferred_assay_titles"]] <-
-          self$`preferred_assay_titles`
+      if (!is.null(self$`protein_1`)) {
+        ProteinsProteinsObject[["protein_1"]] <-
+          self$`protein_1`
+      }
+      if (!is.null(self$`protein_2`)) {
+        ProteinsProteinsObject[["protein_2"]] <-
+          self$`protein_2`
       }
       return(ProteinsProteinsObject)
     },
@@ -297,16 +289,6 @@ ProteinsProteins <- R6::R6Class(
       this_object <- jsonlite::fromJSON(input_json)
       if (!is.null(this_object$`_id`)) {
         self$`_id` <- this_object$`_id`
-      }
-      if (!is.null(this_object$`protein_1`)) {
-        `protein_1_object` <- ProteinsProteinsProtein1$new()
-        `protein_1_object`$fromJSON(jsonlite::toJSON(this_object$`protein_1`, auto_unbox = TRUE, digits = NA))
-        self$`protein_1` <- `protein_1_object`
-      }
-      if (!is.null(this_object$`protein_2`)) {
-        `protein_2_object` <- ProteinsProteinsProtein1$new()
-        `protein_2_object`$fromJSON(jsonlite::toJSON(this_object$`protein_2`, auto_unbox = TRUE, digits = NA))
-        self$`protein_2` <- `protein_2_object`
       }
       if (!is.null(this_object$`detection_method`)) {
         self$`detection_method` <- this_object$`detection_method`
@@ -353,8 +335,11 @@ ProteinsProteins <- R6::R6Class(
       if (!is.null(this_object$`files_filesets`)) {
         self$`files_filesets` <- this_object$`files_filesets`
       }
-      if (!is.null(this_object$`preferred_assay_titles`)) {
-        self$`preferred_assay_titles` <- ApiClient$new()$deserializeObj(this_object$`preferred_assay_titles`, "array[character]", loadNamespace("igvfcatalogclient"))
+      if (!is.null(this_object$`protein_1`)) {
+        self$`protein_1` <- this_object$`protein_1`
+      }
+      if (!is.null(this_object$`protein_2`)) {
+        self$`protein_2` <- this_object$`protein_2`
       }
       self
     },
@@ -378,8 +363,6 @@ ProteinsProteins <- R6::R6Class(
     fromJSONString = function(input_json) {
       this_object <- jsonlite::fromJSON(input_json)
       self$`_id` <- this_object$`_id`
-      self$`protein_1` <- ProteinsProteinsProtein1$new()$fromJSON(jsonlite::toJSON(this_object$`protein_1`, auto_unbox = TRUE, digits = NA))
-      self$`protein_2` <- ProteinsProteinsProtein1$new()$fromJSON(jsonlite::toJSON(this_object$`protein_2`, auto_unbox = TRUE, digits = NA))
       self$`detection_method` <- this_object$`detection_method`
       self$`detection_method_code` <- this_object$`detection_method_code`
       self$`interaction_type` <- ApiClient$new()$deserializeObj(this_object$`interaction_type`, "array[character]", loadNamespace("igvfcatalogclient"))
@@ -395,7 +378,8 @@ ProteinsProteins <- R6::R6Class(
       self$`pmids` <- ApiClient$new()$deserializeObj(this_object$`pmids`, "array[character]", loadNamespace("igvfcatalogclient"))
       self$`name` <- this_object$`name`
       self$`files_filesets` <- this_object$`files_filesets`
-      self$`preferred_assay_titles` <- ApiClient$new()$deserializeObj(this_object$`preferred_assay_titles`, "array[character]", loadNamespace("igvfcatalogclient"))
+      self$`protein_1` <- this_object$`protein_1`
+      self$`protein_2` <- this_object$`protein_2`
       self
     },
 
@@ -412,18 +396,6 @@ ProteinsProteins <- R6::R6Class(
         }
       } else {
         stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `_id` is missing."))
-      }
-      # check the required field `protein_1`
-      if (!is.null(input_json$`protein_1`)) {
-        stopifnot(R6::is.R6(input_json$`protein_1`))
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `protein_1` is missing."))
-      }
-      # check the required field `protein_2`
-      if (!is.null(input_json$`protein_2`)) {
-        stopifnot(R6::is.R6(input_json$`protein_2`))
-      } else {
-        stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `protein_2` is missing."))
       }
       # check the required field `detection_method`
       if (!is.null(input_json$`detection_method`)) {
@@ -528,6 +500,22 @@ ProteinsProteins <- R6::R6Class(
       } else {
         stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `name` is missing."))
       }
+      # check the required field `protein_1`
+      if (!is.null(input_json$`protein_1`)) {
+        if (!(is.character(input_json$`protein_1`) && length(input_json$`protein_1`) == 1)) {
+          stop(paste("Error! Invalid data for `protein_1`. Must be a string:", input_json$`protein_1`))
+        }
+      } else {
+        stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `protein_1` is missing."))
+      }
+      # check the required field `protein_2`
+      if (!is.null(input_json$`protein_2`)) {
+        if (!(is.character(input_json$`protein_2`) && length(input_json$`protein_2`) == 1)) {
+          stop(paste("Error! Invalid data for `protein_2`. Must be a string:", input_json$`protein_2`))
+        }
+      } else {
+        stop(paste("The JSON input `", input, "` is invalid for ProteinsProteins: the required field `protein_2` is missing."))
+      }
     },
 
     #' @description
@@ -545,16 +533,6 @@ ProteinsProteins <- R6::R6Class(
     isValid = function() {
       # check if the required `_id` is null
       if (is.null(self$`_id`)) {
-        return(FALSE)
-      }
-
-      # check if the required `protein_1` is null
-      if (is.null(self$`protein_1`)) {
-        return(FALSE)
-      }
-
-      # check if the required `protein_2` is null
-      if (is.null(self$`protein_2`)) {
         return(FALSE)
       }
 
@@ -618,6 +596,16 @@ ProteinsProteins <- R6::R6Class(
         return(FALSE)
       }
 
+      # check if the required `protein_1` is null
+      if (is.null(self$`protein_1`)) {
+        return(FALSE)
+      }
+
+      # check if the required `protein_2` is null
+      if (is.null(self$`protein_2`)) {
+        return(FALSE)
+      }
+
       TRUE
     },
 
@@ -630,16 +618,6 @@ ProteinsProteins <- R6::R6Class(
       # check if the required `_id` is null
       if (is.null(self$`_id`)) {
         invalid_fields["_id"] <- "Non-nullable required field `_id` cannot be null."
-      }
-
-      # check if the required `protein_1` is null
-      if (is.null(self$`protein_1`)) {
-        invalid_fields["protein_1"] <- "Non-nullable required field `protein_1` cannot be null."
-      }
-
-      # check if the required `protein_2` is null
-      if (is.null(self$`protein_2`)) {
-        invalid_fields["protein_2"] <- "Non-nullable required field `protein_2` cannot be null."
       }
 
       # check if the required `detection_method` is null
@@ -700,6 +678,16 @@ ProteinsProteins <- R6::R6Class(
       # check if the required `name` is null
       if (is.null(self$`name`)) {
         invalid_fields["name"] <- "Non-nullable required field `name` cannot be null."
+      }
+
+      # check if the required `protein_1` is null
+      if (is.null(self$`protein_1`)) {
+        invalid_fields["protein_1"] <- "Non-nullable required field `protein_1` cannot be null."
+      }
+
+      # check if the required `protein_2` is null
+      if (is.null(self$`protein_2`)) {
+        invalid_fields["protein_2"] <- "Non-nullable required field `protein_2` cannot be null."
       }
 
       invalid_fields

@@ -1,15 +1,15 @@
 #' @docType class
-#' @title ProteinsProteinsProtein1
+#' @title ProteinsProteins19Protein1
 #'
-#' @description ProteinsProteinsProtein1 Class
+#' @description ProteinsProteins19Protein1 Class
 #'
 #' @format An \code{R6Class} generator object
 #'
 #' @importFrom R6 R6Class
 #' @importFrom jsonlite fromJSON toJSON
 #' @export
-ProteinsProteinsProtein1 <- R6::R6Class(
-  "ProteinsProteinsProtein1",
+ProteinsProteins19Protein1 <- R6::R6Class(
+  "ProteinsProteins19Protein1",
   public = list(
     #' @field actual_instance the object stored in this instance.
     actual_instance = NULL,
@@ -19,7 +19,7 @@ ProteinsProteinsProtein1 <- R6::R6Class(
     any_of = list("array[ProteinBasic]", "character"),
 
     #' @description
-    #' Initialize a new ProteinsProteinsProtein1.
+    #' Initialize a new ProteinsProteins19Protein1.
     #'
     #' @param instance an instance of the object defined in the anyOf schemas: "array[ProteinBasic]", "character"
     initialize = function(instance = NULL) {
@@ -32,28 +32,28 @@ ProteinsProteinsProtein1 <- R6::R6Class(
         self$actual_instance <- instance
         self$actual_type <- "character"
       } else {
-        stop(paste("Failed to initialize ProteinsProteinsProtein1 with anyOf schemas array[ProteinBasic], character. Provided class name: ",
+        stop(paste("Failed to initialize ProteinsProteins19Protein1 with anyOf schemas array[ProteinBasic], character. Provided class name: ",
                    get(class(instance)[[1]], pos = -1)$classname))
       }
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of ProteinsProteinsProtein1.
+    #' Deserialize JSON string into an instance of ProteinsProteins19Protein1.
     #' An alias to the method `fromJSON`.
     #'
     #' @param input The input JSON.
     #'
-    #' @return An instance of ProteinsProteinsProtein1.
+    #' @return An instance of ProteinsProteins19Protein1.
     fromJSONString = function(input) {
       self$fromJSON(input)
     },
 
     #' @description
-    #' Deserialize JSON string into an instance of ProteinsProteinsProtein1.
+    #' Deserialize JSON string into an instance of ProteinsProteins19Protein1.
     #'
     #' @param input The input JSON.
     #'
-    #' @return An instance of ProteinsProteinsProtein1.
+    #' @return An instance of ProteinsProteins19Protein1.
     fromJSON = function(input) {
       error_messages <- list()
 
@@ -88,7 +88,7 @@ ProteinsProteinsProtein1 <- R6::R6Class(
       }
 
       # no match
-      stop(paste("No match found when deserializing the input into ProteinsProteinsProtein1 with anyOf schemas array[ProteinBasic], character. Details: >>",
+      stop(paste("No match found when deserializing the input into ProteinsProteins19Protein1 with anyOf schemas array[ProteinBasic], character. Details: >>",
                  paste(error_messages, collapse = " >> ")))
     },
 
@@ -100,7 +100,7 @@ ProteinsProteinsProtein1 <- R6::R6Class(
     },
 
     #' @description
-    #' Convert ProteinsProteinsProtein1 to a base R type
+    #' Convert ProteinsProteins19Protein1 to a base R type
     #'
     #' @return A base R type, e.g. a list or numeric/character array.
     toSimpleType = function() {
@@ -112,17 +112,17 @@ ProteinsProteinsProtein1 <- R6::R6Class(
     },
 
     #' @description
-    #' Serialize ProteinsProteinsProtein1 to JSON string.
+    #' Serialize ProteinsProteins19Protein1 to JSON string.
     #'
     #' @param ... Parameters passed to `jsonlite::toJSON`
-    #' @return JSON string representation of the ProteinsProteinsProtein1.
+    #' @return JSON string representation of the ProteinsProteins19Protein1.
     toJSONString = function(...) {
       json <- jsonlite::toJSON(self$toSimpleType(), auto_unbox = TRUE, ...)
       return(as.character(jsonlite::minify(json)))
     },
 
     #' @description
-    #' Validate the input JSON with respect to ProteinsProteinsProtein1 and
+    #' Validate the input JSON with respect to ProteinsProteins19Protein1 and
     #' throw exception if invalid.
     #'
     #' @param input The input JSON.
@@ -164,13 +164,13 @@ ProteinsProteinsProtein1 <- R6::R6Class(
   lock_class = TRUE
 )
 ## Uncomment below to unlock the class to allow modifications of the method or field
-#ProteinsProteinsProtein1$unlock()
+#ProteinsProteins19Protein1$unlock()
 #
 ## Below is an example to define the print function
-#ProteinsProteinsProtein1$set("public", "print", function(...) {
+#ProteinsProteins19Protein1$set("public", "print", function(...) {
 #  print(jsonlite::prettify(self$toJSONString()))
 #  invisible(self)
 #})
 ## Uncomment below to lock the class to prevent modifications to the method or field
-#ProteinsProteinsProtein1$lock()
+#ProteinsProteins19Protein1$lock()
 

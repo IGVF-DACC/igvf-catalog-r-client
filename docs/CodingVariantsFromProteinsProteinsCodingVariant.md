@@ -1,4 +1,4 @@
-# igvfcatalogclient::CodingVariants
+# igvfcatalogclient::CodingVariantsFromProteinsProteinsCodingVariant
 
 
 ## Properties

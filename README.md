@@ -8,7 +8,7 @@ Our database uses 0-based, half-open coordinates for genomic coordinates in the 
 
 Data is licensed under the <a href=https://creativecommons.org/licenses/by/4.0/ target=\"_blank\">Creative Commons license</a> and the software is licensed under the <a href=https://spdx.org/licenses/MIT.html target=\"_blank\">MIT license</a>.
 
-- API version: 1.3.1.dev20261202222459
+- API version: 1.3.1.dev20261203195357
 - Package version: 1.3.0.9000
 - Generator version: 7.14.0
 
@@ -150,6 +150,7 @@ Class | Method | HTTP request | Description
 *IgvfCatalogApi* | [**VariantsFromDrugs**](docs/IgvfCatalogApi.md#VariantsFromDrugs) | **GET** /drugs/variants | 
 *IgvfCatalogApi* | [**FilesFilesets**](docs/IgvfCatalogApi.md#FilesFilesets) | **GET** /files-filesets | 
 *IgvfCatalogApi* | [**LlmQuery**](docs/IgvfCatalogApi.md#LlmQuery) | **POST** /llm-query | 
+*IgvfCatalogApi* | [**ProteinsProteinsFromCodingVariants**](docs/IgvfCatalogApi.md#ProteinsProteinsFromCodingVariants) | **GET** /coding-variants/ppi | 
 *IgvfCatalogApi* | [**CollectionEndpoints**](docs/IgvfCatalogApi.md#CollectionEndpoints) | **GET** /collection-endpoints | 
 *IgvfCatalogApi* | [**GenePrograms**](docs/IgvfCatalogApi.md#GenePrograms) | **GET** /gene-programs | 
 *IgvfCatalogApi* | [**GeneProgramsGenePrograms**](docs/IgvfCatalogApi.md#GeneProgramsGenePrograms) | **GET** /gene-programs/gene-programs | 
@@ -159,6 +160,7 @@ Class | Method | HTTP request | Description
 *IgvfCatalogApi* | [**GenesTranscriptsGenomicElements**](docs/IgvfCatalogApi.md#GenesTranscriptsGenomicElements) | **GET** /genes/transcripts/genomic-elements | 
 *IgvfCatalogApi* | [**GenesVariantsScoreSummary**](docs/IgvfCatalogApi.md#GenesVariantsScoreSummary) | **GET** /genes/variants/score-summary | 
 *IgvfCatalogApi* | [**NearestGenes**](docs/IgvfCatalogApi.md#NearestGenes) | **GET** /nearest-genes | 
+*IgvfCatalogApi* | [**CodingVariantsFromProteinsProteins**](docs/IgvfCatalogApi.md#CodingVariantsFromProteinsProteins) | **GET** /ppi/coding-variants | 
 
 ## Documentation for Models
 
@@ -178,9 +180,12 @@ Class | Method | HTTP request | Description
  - [CellTypes](docs/CellTypes.md)
  - [CellTypes2](docs/CellTypes2.md)
  - [CodingVariant](docs/CodingVariant.md)
- - [CodingVariants](docs/CodingVariants.md)
+ - [CodingVariant31](docs/CodingVariant31.md)
  - [CodingVariantsFromGenes](docs/CodingVariantsFromGenes.md)
  - [CodingVariantsFromPhenotypes](docs/CodingVariantsFromPhenotypes.md)
+ - [CodingVariantsFromProteinsProteins](docs/CodingVariantsFromProteinsProteins.md)
+ - [CodingVariantsFromProteinsProteinsCodingVariant](docs/CodingVariantsFromProteinsProteinsCodingVariant.md)
+ - [CodingVariantsFromProteinsProteinsProteinsProteins](docs/CodingVariantsFromProteinsProteinsProteinsProteins.md)
  - [CodingVariantsSummary](docs/CodingVariantsSummary.md)
  - [CollectionEndpoints](docs/CollectionEndpoints.md)
  - [Complex](docs/Complex.md)
@@ -295,7 +300,8 @@ Class | Method | HTTP request | Description
  - [ProteinsFromVariantsBiosampleTerm](docs/ProteinsFromVariantsBiosampleTerm.md)
  - [ProteinsFromVariantsProteinComplex](docs/ProteinsFromVariantsProteinComplex.md)
  - [ProteinsProteins](docs/ProteinsProteins.md)
- - [ProteinsProteinsProtein1](docs/ProteinsProteinsProtein1.md)
+ - [ProteinsProteins19](docs/ProteinsProteins19.md)
+ - [ProteinsProteins19Protein1](docs/ProteinsProteins19Protein1.md)
  - [QtlSummaryEndpoint](docs/QtlSummaryEndpoint.md)
  - [Qtls](docs/Qtls.md)
  - [Qtls3](docs/Qtls3.md)
